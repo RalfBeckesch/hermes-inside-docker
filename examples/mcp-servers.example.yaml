@@ -1,0 +1,52 @@
+# =============================================================================
+# mcp-servers.example.yaml — Beispiel-Abschnitt für config.yaml
+# =============================================================================
+# Inhalt unter den Key `mcp_servers:` in hermes-config/config.yaml kopieren
+# und die benötigten Server einkommentieren. Tokens ersetzen.
+# Ausführliche Anleitung: docs/MCP-Skills-Anleitung.md
+# Nach Änderung: docker compose restart hermes
+# =============================================================================
+
+mcp_servers:
+  # ---- GitLab.com (Original-Dienstleister, eingebauter MCP-Server, HTTP) ----
+  # Token: fine-grained PAT mit Resource "MCP" / Permission "Execute"
+  # gitlab:
+  #   url: "https://gitlab.com/api/v4/mcp"
+  #   headers:
+  #     Authorization: "Bearer glpat-XXXXXXXXXXXXXXXXXXXX"
+  #   timeout: 120
+  #   connect_timeout: 30
+
+  # ---- GitLab selbst gehostet, Instanz >= 18.6 (HTTP) ----
+  # gitlab_testorg:
+  #   url: "https://gitlab.test.org/api/v4/mcp"
+  #   headers:
+  #     Authorization: "Bearer glpat-XXXXXXXXXXXXXXXXXXXX"
+  #   timeout: 120
+
+  # ---- GitLab selbst gehostet, ältere Instanz (stdio via npm) ----
+  # gitlab_testorg:
+  #   command: "npx"
+  #   args: ["-y", "@gallice/gitlab-mcp"]
+  #   env:
+  #     GITLAB_API_URL: "https://gitlab.test.org/api/v4"
+  #     GITLAB_PERSONAL_ACCESS_TOKEN: "glpat-XXXXXXXXXXXXXXXXXXXX"
+  #     GITLAB_READ_ONLY_MODE: "true"
+  #   timeout: 120
+
+  # ---- Im Docker-Image vorinstallierte stdio-Server ----
+  # fetch:
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-fetch"]
+  # filesystem:
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-filesystem", "/opt/data/workspace"]
+  # time:
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-time"]
+  # memory:
+  #   command: "npx"
+  #   args: ["-y", "@modelcontextprotocol/server-memory"]
+  # git:
+  #   command: "uvx"
+  #   args: ["mcp-server-git", "--repository", "/opt/data/workspace"]
